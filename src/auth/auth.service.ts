@@ -67,19 +67,22 @@ export class AuthService {
   async login(loginDto: LoginDto) {
     const { email, password } = loginDto;
 
-    const user = await this.userService.findByUsernameOrEmail('', email);
+    const userWithPassword =
+      await this.userService.findByEmailWithPassword(email);
 
-    if (!user) {
+    if (!userWithPassword) {
       throw new UnauthorizedException('auth.login.invalidCredentials');
     }
 
     const validPassword = await this.userService.isValidPassword(
       password,
-      user.password,
+      userWithPassword.password,
     );
     if (!validPassword) {
       throw new UnauthorizedException('auth.login.invalidCredentials');
     }
+
+    const { password: _, ...user } = userWithPassword;
 
     const { accessToken, refreshToken } = await this.generateTokens(user.id);
 

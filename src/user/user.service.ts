@@ -17,6 +17,12 @@ export class UserService {
     });
   }
 
+  async findByEmailWithPassword(email: string) {
+    return await this.prismaService.user.findUnique({
+      where: { email },
+    });
+  }
+
   async create(data: Prisma.UserCreateInput) {
     const salt = await bcrypt.genSalt(10);
     data.password = await bcrypt.hash(data.password, salt);
