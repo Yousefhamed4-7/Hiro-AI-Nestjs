@@ -7,6 +7,7 @@ export const envSchema = z.object({
   JWT_ACCESS_EXPIRES_IN: z.string(),
   JWT_REFRESH_SECRET: z.string().min(1, 'JWT_REFRESH_SECRET cannot be empty'),
   JWT_REFRESH_EXPIRES_IN: z.string(),
+  FRONTEND_URL: z.string().min(1, 'FRONTEND_URL cannot be empty'),
 });
 
 export type EnvironmentVariables = z.infer<typeof envSchema>;
